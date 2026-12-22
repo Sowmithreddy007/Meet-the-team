@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#040406" />
+    <title>SPECANCIENS — Meet the Team</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=38" />
+  </head>
+  <body class="view-system">
+    <!-- Full-viewport 3D solar universe -->
+    <canvas
+      id="universe-canvas"
+      aria-label="Interactive monochrome solar system representing the SPECANCIENS Executive Body and Operations Core"
+    ></canvas>
+
+    <!-- Pooled DOM projected world labels (updated via transform: translate3d) -->
+    <div id="world-labels" aria-hidden="true"></div>
+
+    <!-- Subtle documentary framing vignette (pure CSS gradient, zero blur) -->
+    <div class="cinema-vignette" aria-hidden="true"></div>
+
+    <!-- Minimal Swiss Hairline Top Bar -->
+    <header id="topbar" role="banner">
+      <div class="topbar-left">
+        <button
+          id="brand-reset"
+          class="brand-mark"
+          type="button"
+          aria-label="Reset view to solar system overview"
+        >
+          SPECANCIENS
+        </button>
+        <span class="topbar-sep" aria-hidden="true">/</span>
+        <span id="topbar-context" class="topbar-context">MEET THE TEAM</span>
+      </div>
+
+      <nav class="topbar-right" aria-label="Primary controls">
+        <button
+          id="btn-index"
+          class="top-btn"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="directory"
+          aria-expanded="false"
+        >
+          <span class="top-btn-label">Index</span>
+        </button>
+
+        <button
+          id="btn-cinema"
+          class="top-btn btn-cinema"
+          type="button"
+          aria-pressed="false"
+          aria-label="Toggle Cinema Mode (C)"
+          title="Cinema Mode (C)"
+        >
+          <span id="cinema-label" class="top-btn-label">Cinema</span>
+        </button>
+
+        <button
+          id="btn-pause"
+          class="top-btn"
+          type="button"
+          aria-pressed="false"
+          aria-label="Pause orbital motion (Space)"
+          title="Pause / Play (Space)"
+        >
+          <span id="pause-label" class="top-btn-label">Pause</span>
+        </button>
+
+        <div id="sound-control" class="sound-control">
+          <div id="sound-presets" class="sound-presets" role="group" aria-label="Audio level" hidden>
+            <button type="button" class="preset-btn" data-preset="subtle" aria-pressed="false">
+              Subtle
+            </button>
+            <button type="button" class="preset-btn is-active" data-preset="normal" aria-pressed="true">
+              Normal
+            </button>
+            <button type="button" class="preset-btn" data-preset="high" aria-pressed="false">
+              High
+            </button>
+          </div>
+
+          <button
+            id="btn-sound"
+            class="top-btn btn-sound"
+            type="button"
+            aria-pressed="false"
+            aria-label="Toggle ambient audio score"
+          >
+            <span class="sound-bars" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <span id="sound-label" class="top-btn-label">Sound</span>
+          </button>
+
+          <button
+            id="sound-nudge"
+            class="sound-nudge"
+            type="button"
+            aria-label="Enable sound: Try with sound, it breathes"
+          >
+            <span class="sound-nudge-dot" aria-hidden="true"></span>
+            <span>Try with sound — it breathes.</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Sun View Return Control -->
+    <button
+      id="btn-exit-sun"
+      class="exit-sun-btn"
+      type="button"
+      hidden
+      aria-label="Return to Solar System overview (Esc)"
+    >
+      <span aria-hidden="true">←</span>
+      <span>Solar System</span>
+    </button>
+
+    <!-- Subtle hover telemetry readout -->
+    <div id="hover-readout" class="hover-readout" aria-hidden="true" hidden>
+      <span id="hover-readout-code" class="hover-readout-code"></span>
+      <span id="hover-readout-title" class="hover-readout-title"></span>
+    </div>
+
+    <!-- Opening 3-Second Thesis Whisper (fades softly during crane arrival) -->
+    <section
+      id="opening-thesis"
+      class="opening-thesis"
+      aria-live="polite"
+      hidden
+    >
+      <p class="opening-thesis-eyebrow">SPECANCIENS · THE ARCHITECTURE</p>
+      <p class="opening-thesis-line">Operations is our Sun. Eight executive trajectories orbit their work.</p>
+    </section>
+
+    <!-- Documentary Fly-By Focus Title -->
+    <section
+      id="focus-title"
+      class="focus-title"
+      aria-live="polite"
+      aria-atomic="true"
+      hidden
+    >
+      <p id="focus-title-role" class="focus-title-role"></p>
+      <p id="focus-title-caption" class="focus-title-caption"></p>
+    </section>
+
+    <!-- Bottom Navigation & Mobile Parity Bar -->
+    <footer id="bottom-nav" class="bottom-nav" aria-label="Orbital navigation">
+      <!-- System View HUD -->
+      <div id="system-hud" class="hud-panel">
+        <p id="system-caption" class="hud-caption">
+          THE SUN IS OPERATIONS · EIGHT ORBITS ARE EXECUTIVE · DRAG TO ORBIT · SCROLL TO ZOOM
+        </p>
+
+        <div id="orbit-scrubber" class="orbit-scrubber" role="toolbar" aria-label="Select Sun or Executive orbit">
+          <button
+            id="btn-sun-scrubber"
+            class="scrubber-sun"
+            type="button"
+            aria-label="Enter the Sun: Operations Body, 24 members (S)"
+          >
+            <span class="sun-glyph" aria-hidden="true">☀</span>
+            <span class="sun-text">SUN</span>
+            <span class="scrubber-sep" aria-hidden="true">·</span>
+            <span class="sun-count">24</span>
+          </button>
+
+          <div id="orbit-buttons" class="orbit-buttons" role="group" aria-label="Executive orbits 01 through 08"></div>
+        </div>
+      </div>
+
+      <!-- Sun Core View HUD -->
+      <div id="sun-hud" class="hud-panel" hidden>
+        <p id="sun-caption" class="hud-caption">
+          OPERATIONS CORE · 24 ACTIVE · SELECT A CONSTELLATION
+        </p>
+
+        <div
+          id="team-filter-rail"
+          class="team-filter-rail"
+          role="toolbar"
+          aria-label="Filter operations teams"
+        ></div>
+      </div>
+    </footer>
+
+    <!-- Dossier Backdrop Scrim (mobile sheet & subtle click-outside close) -->
+    <div id="dossier-scrim" class="dossier-scrim" hidden></div>
+
+    <!-- Editorial Dossier Drawer (right on desktop, bottom sheet on mobile) -->
+    <aside
+      id="dossier"
+      class="dossier"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="dossier-name"
+      hidden
+    >
+      <div class="dossier-header">
+        <p id="dossier-kicker" class="dossier-kicker">ORBIT 01 · EXECUTIVE BODY</p>
+        <div class="dossier-header-actions">
+          <button
+            id="dossier-copy-link"
+            class="dossier-copy-link"
+            type="button"
+            aria-label="Copy shareable link to this profile"
+          >
+            Copy Link
+          </button>
+          <button
+            id="dossier-close"
+            class="dossier-close"
+            type="button"
+            aria-label="Close dossier (Esc)"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dossier-content">
+        <div class="dossier-hero">
+          <div class="dossier-portrait-wrap">
+            <div id="dossier-portrait" class="dossier-portrait" aria-label="Monochrome portrait plate"></div>
+            <span id="dossier-vacant-badge" class="vacant-badge" hidden>VACANT ORBIT</span>
+          </div>
+
+          <div class="dossier-identity">
+            <h2 id="dossier-name" class="dossier-name"></h2>
+            <p id="dossier-role" class="dossier-role"></p>
+            <p id="dossier-note" class="dossier-note"></p>
+          </div>
+        </div>
+
+        <dl id="dossier-specs" class="dossier-specs"></dl>
+        <div id="dossier-socials" class="dossier-socials" hidden></div>
+        <button id="dossier-bridge-btn" class="dossier-bridge-btn" type="button" hidden></button>
+      </div>
+
+      <button
+        id="dossier-enter-sun"
+        class="dossier-enter-sun"
+        type="button"
+        hidden
+      >
+        <span class="sun-glyph" aria-hidden="true">☀</span>
+        <span>Meet the Operations Body (24)</span>
+        <span class="enter-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <div class="dossier-footer">
+        <button id="dossier-prev" class="stepper-btn" type="button" aria-label="Previous member (Left Arrow)">
+          <span aria-hidden="true">←</span>
+          <span>Prev</span>
+        </button>
+        <span id="dossier-counter" class="dossier-counter">01 / 08</span>
+        <button id="dossier-next" class="stepper-btn" type="button" aria-label="Next member (Right Arrow)">
+          <span>Next</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Full Directory Dialog -->
+    <dialog id="directory" class="directory" aria-labelledby="directory-title">
+      <div class="directory-inner">
+        <div class="directory-header">
+          <div>
+            <p class="directory-kicker">SPECANCIENS · COMPLETE ROSTER</p>
+            <h2 id="directory-title" class="directory-title">Directory</h2>
+          </div>
+          <button
+            id="directory-close"
+            class="dossier-close directory-close"
+            type="button"
+            aria-label="Close directory (Esc)"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+
+        <div id="directory-body" class="directory-body"></div>
+      </div>
+    </dialog>
+
+    <!-- Graceful WebGL Fallback Notice -->
+    <div id="fallback-notice" class="fallback-notice" role="alert" hidden>
+      <p class="fallback-kicker">DISPLAY NOTICE</p>
+      <h2 class="fallback-title">3D universe unavailable</h2>
+      <p class="fallback-copy">
+        WebGL could not be initialized on this device. You can still browse every Executive Orbit
+        and Operations Core team through the full directory.
+      </p>
+      <button id="fallback-open-index" class="fallback-btn" type="button">Open Directory</button>
+    </div>
+
+    <!-- Quiet Cinema Mode Exit Whisper -->
+    <div id="cinema-hud" class="cinema-hud" hidden aria-hidden="true">
+      <span class="cinema-hud-dot"></span>
+      <span>CINEMA MODE · DAY ONE</span>
+      <span class="cinema-hud-sep">·</span>
+      <span>CLICK OR ESC TO EXIT</span>
+    </div>
+
+    <!-- Screen reader live announcer -->
+    <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./js/app.js?v=39"></script>
+  </body>
+</html>
