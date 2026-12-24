@@ -2,7 +2,7 @@
  * SPECANCIENS — Meet the Team (Solar System v2)
  * Real Association Roster:
  *   - 8 Executive Body Orbits (01..08, including Joint Treasurer & Advisor)
- *   - 24 Operations Body Members across 5 Campus Teams (Projects, Events, Media, Podcast, Public Relations)
+ *   - 25 Operations Body Members across 5 Campus Teams (Projects, Events, Media, Podcast, Public Relations)
  *
  * Photo paths point to `./assets/portraits/...`; when an Operations member's
  * photo is `null`, `portraits.js` renders a generative monochrome eclipse plate.
@@ -195,14 +195,15 @@ export const OPERATIONS_TEAMS = [
       },
       {
         id: 'op-proj-02',
-        name: 'Ammineni Charan',
+        name: 'Charan Teja',
         teamId: 'projects',
         teamName: 'Projects Team',
         role: 'Associate',
         branch: 'CSE',
         year: 'CSE',
         note: 'Builds and ships student-led technical initiatives under the Projects wing.',
-        photo: null,
+        photo: './assets/portraits/op-proj-02-charan-teja.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 202,
       },
       {
@@ -214,7 +215,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'CSE',
         year: 'CSE',
         note: 'Contributes engineering craft and execution across SPECANCIENS project builds.',
-        photo: null,
+        photo: './assets/portraits/op-proj-03-pranay.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 203,
       },
       {
@@ -226,7 +228,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'CSE',
         year: 'CSE',
         note: 'Supports project planning, prototyping, and campus technical workshops.',
-        photo: null,
+        photo: './assets/portraits/op-proj-04-indraja.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 204,
       },
       {
@@ -238,7 +241,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'CSE',
         year: 'CSE',
         note: 'Drives implementation and collaborative problem-solving across Projects initiatives.',
-        photo: null,
+        photo: './assets/portraits/op-proj-05-anushka.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 205,
       },
       {
@@ -250,7 +254,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'CSM',
         year: 'CSM',
         note: 'Brings applied AI and software energy to SPECANCIENS technical projects.',
-        photo: null,
+        photo: './assets/portraits/op-proj-06-ashish.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 206,
       },
       {
@@ -262,7 +267,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'CSE',
         year: 'CSE',
         note: 'Collaborates on project delivery and hands-on campus development tracks.',
-        photo: null,
+        photo: './assets/portraits/op-proj-07-anirudh.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 207,
       },
     ],
@@ -282,7 +288,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'CSE',
         year: 'CSE',
         note: 'Leads end-to-end event operations, venue coordination, and on-ground execution.',
-        photo: null,
+        photo: './assets/portraits/op-evt-01-bindhu.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 301,
       },
       {
@@ -294,7 +301,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'CSM',
         year: 'CSM',
         note: 'Anchors floor logistics, run-of-show pacing, and event readiness on campus.',
-        photo: null,
+        photo: './assets/portraits/op-evt-02-stevenson.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 302,
       },
       {
@@ -306,7 +314,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'CSE',
         year: 'CSE',
         note: 'Coordinates guest hospitality, attendee flow, and session support.',
-        photo: null,
+        photo: './assets/portraits/op-evt-03-bushra.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 303,
       },
       {
@@ -318,7 +327,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'CSD',
         year: 'CSD',
         note: 'Handles stage setups, ground logistics, and rapid event-day troubleshooting.',
-        photo: null,
+        photo: './assets/portraits/op-evt-04-sai-charan.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 304,
       },
       {
@@ -330,7 +340,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'CSM',
         year: 'CSM',
         note: 'Supports event scheduling, registrations, and smooth audience coordination.',
-        photo: null,
+        photo: './assets/portraits/op-evt-05-akshaya.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 305,
       },
       {
@@ -342,8 +353,22 @@ export const OPERATIONS_TEAMS = [
         branch: 'EEE',
         year: 'EEE',
         note: 'Manages technical setups, audio-visual logistics, and on-ground support.',
-        photo: null,
+        photo: './assets/portraits/op-evt-06-akhil.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 306,
+      },
+      {
+        id: 'op-evt-07',
+        name: 'Devender',
+        teamId: 'events',
+        teamName: 'Events Team',
+        role: 'Associate',
+        branch: 'EEE',
+        year: 'EEE · 2nd Year',
+        note: 'Supports live event coordination, crowd flow, and on-ground campus execution.',
+        photo: './assets/portraits/op-evt-07-devender.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
+        glyphSeed: 307,
       },
     ],
   },
@@ -362,7 +387,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'CSD',
         year: 'CSD',
         note: 'Leads SPECANCIENS visual storytelling, photography, and digital presence.',
-        photo: null,
+        photo: './assets/portraits/op-med-01-indru.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 401,
       },
       {
@@ -374,7 +400,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'CSD',
         year: 'CSD',
         note: 'Crafts event reels, visual edits, and social media coverage.',
-        photo: null,
+        photo: './assets/portraits/op-med-02-sanjith.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 402,
       },
       {
@@ -398,7 +425,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'CSD',
         year: 'CSD',
         note: 'Captures candid campus moments and post-production storytelling.',
-        photo: null,
+        photo: './assets/portraits/op-med-04-omkar.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 404,
       },
     ],
@@ -418,7 +446,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'CSD',
         year: 'CSD',
         note: 'Directs the SPECANCIENS Podcast — from alumni conversations to final master.',
-        photo: null,
+        photo: './assets/portraits/op-pod-01-karthik.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 501,
       },
       {
@@ -430,7 +459,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'CSM',
         year: 'CSM',
         note: 'Oversees studio recording, audio-video production, and episode flow.',
-        photo: null,
+        photo: './assets/portraits/op-pod-02-manish.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 502,
       },
       {
@@ -442,7 +472,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'CSM',
         year: 'CSM',
         note: 'Shapes episode research, guest prep, and conversational storytelling.',
-        photo: null,
+        photo: './assets/portraits/op-pod-03-anusha.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 503,
       },
       {
@@ -454,7 +485,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'ECE',
         year: 'ECE',
         note: 'Supports recording setups, sound polish, and episode publishing.',
-        photo: null,
+        photo: './assets/portraits/op-pod-04-mourya.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 504,
       },
     ],
@@ -474,7 +506,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'ECE',
         year: 'ECE',
         note: 'Leads campus outreach, student communication, and association visibility.',
-        photo: null,
+        photo: './assets/portraits/op-pr-01-sreenija.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 601,
       },
       {
@@ -486,7 +519,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'CSE',
         year: 'CSE',
         note: 'Connects student batches with alumni programs, workshops, and announcements.',
-        photo: null,
+        photo: './assets/portraits/op-pr-02-chinmayee.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 602,
       },
       {
@@ -498,7 +532,8 @@ export const OPERATIONS_TEAMS = [
         branch: 'CSE',
         year: 'CSE',
         note: 'Drives campus outreach, classroom briefings, and community engagement.',
-        photo: null,
+        photo: './assets/portraits/op-pr-03-vedanth.jpg',
+        photoCrop: { posX: '50%', posY: '22%' },
         glyphSeed: 603,
       },
     ],

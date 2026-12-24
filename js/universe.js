@@ -11,7 +11,7 @@ import {
   createOrbitTrailMaterial,
   createCrispStarfieldMaterial,
 } from './shaders.js?v=26';
-import { createOperationsCore } from './sun-core.js?v=26';
+import { createOperationsCore } from './sun-core.js?v=41';
 
 const TWO_PI = Math.PI * 2;
 const DEG2RAD = Math.PI / 180;

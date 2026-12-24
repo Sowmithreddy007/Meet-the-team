@@ -8,10 +8,10 @@ import {
   EXECUTIVE_ORBITS,
   OPERATIONS_TEAMS,
   ALL_OPERATIONS,
-} from './team-data.js?v=26';
+} from './team-data.js?v=42';
 import { renderEclipsePortrait } from './portraits.js?v=26';
 import { createCelestialAudio } from './audio.js?v=39';
-import { createSolarUniverse } from './universe.js?v=38';
+import { createSolarUniverse } from './universe.js?v=41';
 
 /* ============================================================================
  * DOM References

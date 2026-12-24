@@ -86,7 +86,7 @@ const CONSTELLATION_BLUEPRINTS = {
     breathAmp: 0.14,
   },
 
-  // Structured geometric lattice set deeper on the right (Events — 6 members)
+  // Structured geometric lattice set deeper on the right (Events — 7 members)
   events: {
     positions: [
       [6.4, 4.5, -1.3],   // Team Lead (Bindhu Madhavi)
@@ -95,6 +95,7 @@ const CONSTELLATION_BLUEPRINTS = {
       [10.2, 0.7, -2.5],
       [7.1, 1.2, -0.6],
       [8.9, 3.4, -2.8],
+      [12.4, 1.3, -1.8],  // Devender
     ],
     edges: [
       [0, 1, 0.6],
@@ -106,8 +107,11 @@ const CONSTELLATION_BLUEPRINTS = {
       [2, 5, 0.3],
       [4, 5, 0.28],
       [1, 5, 0.26],
+      [2, 6, 0.44],
+      [3, 6, 0.48],
+      [5, 6, 0.3],
     ],
-    pulsePath: [0, 1, 2, 3, 4, 5],
+    pulsePath: [0, 1, 2, 6, 3, 4, 5],
     coreAnchorIndex: 4,
     labelOffset: [1.1, 2.3, 0.5],
     breathFreq: 0.36,
